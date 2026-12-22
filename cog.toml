@@ -4,10 +4,10 @@ ignore_fixup_commits = true
 
 scopes = [
   "deps",
-  "eso",     # External Secrets Operator
-  "otel",    # Opentelmetry
-  "prom",    # Prometheus
-  "gate",    # Gateway API
+  "eso",  # External Secrets Operator
+  "otel",  # Opentelmetry
+  "prom",  # Prometheus
+  "gate",  # Gateway API
   "istio",
   "loki",
   "grafana",
