@@ -35,7 +35,7 @@ kustomize_config="kustomization.yaml"
 
 # Skip Kubernetes Secrets due to SOPS fields failing validation.
 kubeconform_flags=("-skip=Secret")
-kubeconform_config=("-strict" "-ignore-missing-schemas" "-schema-location" "default" "-schema-location" "/tmp/flux-crd-schemas" "-verbose")
+kubeconform_config=("-strict" "-ignore-missing-schemas" "-schema-location" "/tmp/flux-crd-schemas" "-schema-location" "default" "-verbose")
 
 echo "INFO - # -------- Downloading Flux OpenAPI schemas -------- #"
 mkdir -p /tmp/flux-crd-schemas/master-standalone-strict
@@ -51,12 +51,13 @@ done
 echo ""
 
 echo "INFO - # -------- Validating ./base -------- #"
-find ./base -maxdepth 2 -type f -name '*.yaml' -print0 | while IFS= read -r -d $'\0' file; do
-  kubeconform "${kubeconform_flags[@]}" "${kubeconform_config[@]}" "${file}"
-  if [[ ${PIPESTATUS[0]} != 0 ]]; then
-    exit 1
-  fi
-done
+find ./base -maxdepth 2 -type f -name '*.yaml' ! -name "$kustomize_config" -print0 |
+  while IFS= read -r -d $'\0' file; do
+    kubeconform "${kubeconform_flags[@]}" "${kubeconform_config[@]}" "${file}"
+    if [[ ${PIPESTATUS[0]} != 0 ]]; then
+      exit 1
+    fi
+  done
 echo ""
 
 echo "INFO - # -------- Validating kustomize overlays -------- #"
