@@ -17,7 +17,7 @@ spec:
       version: "1.32.2"
       sourceRef:
         kind: HelmRepository
-        name: istio
+        name: istio-ambient
         namespace: flux-system
   values:
     profile: ambient
